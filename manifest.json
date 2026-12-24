@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "EG Helper to WhatsApp Auto-Sender",
+  "version": "1.2.0",
+  "description": "Connects EG Helper supervisor load alerts directly to WhatsApp Web and auto-sends them.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "offscreen",
+    "clipboardRead",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "externally_connectable": {
+    "ids": [
+      "lmmgjbnabmkgccdmlgjkkobbpbojhndc"
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "whatsapp-content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "EG -> WhatsApp Bridge"
+  }
+}

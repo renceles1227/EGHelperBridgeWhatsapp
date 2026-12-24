@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EG to WhatsApp Bridge</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 325px;
+      margin: 0;
+      padding: 14px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+    }
+    h1 { font-size: 14px; margin: 0 0 4px; font-weight: 700; }
+    .ext-id {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      margin: 8px 0 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #334155;
+    }
+    .ext-id button {
+      flex: 0 0 auto;
+      padding: 3px 7px;
+      font-size: 11px;
+    }
+    label { display: block; font-size: 11px; font-weight: 600; color: #475569; margin: 8px 0 4px; }
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #fff;
+    }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid #15803d;
+      outline-offset: 2px;
+    }
+    .quick-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .quick-nav .full {
+      grid-column: span 2;
+    }
+    .checks { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+    button {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #f1f5f9; }
+    button.primary {
+      background: #15803d;
+      color: #fff;
+      border-color: #15803d;
+    }
+    button.primary:hover { background: #166534; }
+    button.dark {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    button.dark:hover { background: #1e293b; }
+    .status {
+      margin-top: 12px;
+      padding: 8px 10px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <h1>EG Helper -&gt; WhatsApp</h1>
+  <div class="ext-id">
+    <span id="extIdText" style="overflow:hidden;text-overflow:ellipsis;">ID: ...</span>
+    <button id="copyExtId" type="button" aria-label="Copy extension ID">Copy ID</button>
+  </div>
+
+  <div class="quick-nav" role="navigation" aria-label="Quick accessibility shortcuts">
+    <button id="openBridgeBtn" type="button" class="dark full" aria-label="Open EG Bridge dashboard">Open EG Bridge Dashboard</button>
+    <button id="openEgHelperBtn" type="button" aria-label="Focus or open EG Helper tab">EG Helper</button>
+    <button id="openWaBtn" type="button" aria-label="Focus or open WhatsApp Web tab">WhatsApp Web</button>
+  </div>
+
+  <label for="targetChat">Target WhatsApp Chat / Group</label>
+  <input id="targetChat" type="text" placeholder="EG Supervisors" />
+
+  <div class="checks">
+    <label style="margin:0; display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:500;">
+      <input id="enabled" type="checkbox" /> Bridge active
+    </label>
+    <label style="margin:0; display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:500;">
+      <input id="autoSend" type="checkbox" /> Auto-click Send in WhatsApp
+    </label>
+    <label style="margin:0; display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:500;">
+      <input id="clipboardWatch" type="checkbox" /> Auto-send when "Copy and mark sent" is copied
+    </label>
+  </div>
+
+  <div class="btn-row">
+    <button id="saveBtn" class="primary">Save Settings</button>
+    <button id="pollBtn">Sync Now</button>
+  </div>
+
+  <div id="statusBox" class="status" role="status" aria-live="polite">Loading status...</div>
+  <script src="popup.js"></script>
+</body>
+</html>

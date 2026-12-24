@@ -1,0 +1,8 @@
+{
+  "name": "EG Helper to WhatsApp Bridge",
+  "description": "Automated bridge that watches EG Helper supervisor load alerts and forwards them directly to WhatsApp Web.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
